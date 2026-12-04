@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Thursdays, after Freddie Mac's weekly survey reaches FRED: refreshes feedback/rate.json
+  schedule:
+    - cron: '30 19 * * 4'
 
 permissions:
   contents: read
@@ -29,6 +32,7 @@ jobs:
       - run: pip install pillow reportlab pypdf
       - run: npm ci
       - run: npm run build
+      - run: node site/scripts/fetch-rate.mjs dist/feedback/rate.json
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

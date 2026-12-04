@@ -5,3 +5,6 @@ site/assets/img/*.webp
 site/assets/img/*.jpg
 .DS_Store
 *.local
+
+# readable sources of encrypted pages never go in this public repo
+*.plain.html

@@ -49,3 +49,11 @@ npm run serve      # http://localhost:8080
 The Updates section is edited through `sections.updates.items` in `data/site.json`: one entry per piece of work with `area` (the ruled group it appears under; groups follow the order in which an area is first used), `work` (the line) and `when` (free text — `"Dec 2022"`, `"Spring 2023"`, `"2025"`; leave it `TBC` and no date is shown). Permits and inspections never appear on the page; they live in `specSheet.systems` and print in the PDF. The photo beside the list is `sections.updates.photo` (a manifest name).
 
 "Worth a closer look" is `sections.closerLook.items`: `title`, one-line `line`, `image` (a manifest name; its lightbox opens from the tile), and `plan` + `pins` (`x`, `y` as percent of that plan image), which put the item's number on the plan thumbnail in the plans section. An item whose image is still `TBC` is left off the page, pins included.
+
+## Private pages (`feedback/`)
+
+`feedback/index.html` is an encrypted page: agent open house feedback for the listing agent, at `cedarview.house/feedback/`. The repo and the site are public, so only the ciphertext is committed. The readable page and the passphrase are kept outside the repo.
+
+To replace it: `PAGE_PASSPHRASE='…' node scripts/encrypt-page.mjs <plain.html> feedback/index.html "Title"`. Use a long random passphrase (the file can be attacked offline), send it separately from the link, and never commit a `*.plain.html`. The page carries `noindex` and is not in the sitemap or linked from the site.
+
+`feedback/rate.json` is the page's default mortgage rate: the latest Freddie Mac 30-year average from FRED (`MORTGAGE30US`). The deploy workflow refreshes it on every deploy and every Thursday (`scripts/fetch-rate.mjs`); the committed copy is only the fallback.
