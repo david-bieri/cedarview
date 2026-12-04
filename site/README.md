@@ -55,3 +55,5 @@ The Updates section is edited through `sections.updates.items` in `data/site.jso
 `feedback/index.html` is an encrypted page: agent open house feedback for the listing agent, at `cedarview.house/feedback/`. The repo and the site are public, so only the ciphertext is committed. The readable page and the passphrase are kept outside the repo.
 
 To replace it: `PAGE_PASSPHRASE='…' node scripts/encrypt-page.mjs <plain.html> feedback/index.html "Title"`. Use a long random passphrase (the file can be attacked offline), send it separately from the link, and never commit a `*.plain.html`. The page carries `noindex` and is not in the sitemap or linked from the site.
+
+`feedback/rate.json` is the page's default mortgage rate: the latest Freddie Mac 30-year average from FRED (`MORTGAGE30US`). The deploy workflow refreshes it on every deploy and every Thursday (`scripts/fetch-rate.mjs`); the committed copy is only the fallback.
